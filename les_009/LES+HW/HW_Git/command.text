@@ -1,0 +1,38 @@
+## Git команди (з прикладу + практики)
+
+git init    (створити Git-репозиторій у поточній папці)
+git status   (показати стан репозиторію: що змінено, яка гілка, що готово до commit)
+git add .     (додати всі зміни у staging area перед commit)
+git add <filename>     (додати конкретний файл у staging area)
+git commit -m "message"   (зберегти зміни в історію Git з описом)
+git log          (показати повну історію комітів)
+git log --oneline       (показати коротку історію комітів)
+
+# Гілки (branching)
+
+git branch                (показати всі локальні гілки та поточну)
+git branch -a             (показати всі гілки: локальні + віддалені на GitHub)
+git branch <name>         (створити нову гілку)
+git checkout <name>       (перейти на іншу гілку)
+git checkout -b <name>    (створити нову гілку і одразу перейти на неї)
+git branch -M main        (перейменувати поточну гілку в main)
+
+#  Merge (злиття гілок)
+
+git merge <branch>     (об’єднати в поточну гілку зміни з іншої гілки)
+
+# GitHub (remote)
+
+git remote add origin <url>      (прив’язати локальний репозиторій до GitHub)
+git remote -v                    (показати підключені remote репозиторії)
+git push -u origin <branch>      (перший push гілки + встановлення зв’язку з GitHub)
+git push                         (відправити зміни на GitHub у вже підключену гілку)
+git pull                         (забрати зміни з GitHub + одразу об’єднати з локальними)
+git fetch                        (забрати зміни з GitHub без автоматичного злиття)
+
+## Додаткові команди (ти теж їх використовував)
+
+git rm --cached <file>                   (видалити файл з Git-індексу, але залишити на комп’ютері)
+git config --global core.autocrlf true   (налаштувати автоматичне перетворення переносів рядків Windows ↔ Git)
+git rev-parse --show-toplevel            (показати корінь Git-репозиторію)
+
