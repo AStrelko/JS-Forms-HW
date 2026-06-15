@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<form id = "userForm">
+    <input type="text" placeholder="Enter your name" name = "firstName" id="firstName">
+    <input type="text" placeholder="Enter your name" name = "lastName" id="lastName">
+    <input type="number" placeholder="Enter your phone number" name = "phone" id="phone">
+    <button type = "submit" id = "submit">submit</button>
+</form>
+<script>/*
+    //  localStorage
+    document.getElementById('userForm').addEventListener('submit', (e) => {
+        e.preventDefault();//забороняю стондартну логіку 'submit'(форма перезапускає сторінку)
+        //витягую інформацію
+        const dataForm = new FormData(e.target);
+
+        dataForm.forEach((item,  key) => {
+            localStorage.setItem(key,item);
+        })*/
+    //  sessionStorage & localStorage
+document.getElementById('userForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const dataForm = new FormData(e.target);
+    dataForm.forEach((item, key) => {
+        sessionStorage.setItem(key, item);
+        localStorage.setItem(key, item);
+    });
+    window.location.href = "goToPage.html";
+});
+/*
+    // localStorage та sessionStorage - методи анологічні
+        console.log(dataForm.get('firstName'));
+        //кількість сутностей в localStorage
+        console.log(localStorage.length)
+        // отримати ключ по індексу
+        console.log(localStorage.key(1))
+        // отримаємо значення по ключу
+        console.log(localStorage.getItem('key1'))
+        // засети значення
+        localStorage.setItem('key3', 'value3')
+        // видалити по ключу
+        localStorage.removeItem('key3')
+        // очистити все
+        localStorage.clear()
+*/
+
+</script>
+</body>
+</html>

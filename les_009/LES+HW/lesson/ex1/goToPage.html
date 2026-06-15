@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<h1>Hello !</h1>
+<h2>LocalStorage (ручний варіант)</h2>
+<div id = "allParams"></div>
+<h2>SessionStorage (ручний варіант)</h2>
+<div id = "task1"></div>
+<h2>LocalStorage (через цикл)</h2>
+<div id = "task31"></div>
+<h2>SessionStorage (через цикл)</h2>
+<div id = "task32"></div>
+
+<button id="clearBtn">Logout</button>
+<script>
+
+//  localStorage
+    document.getElementById("allParams").innerHTML =`
+        <ul>
+            <li><b>First Name</b>: ${localStorage.getItem("firstName")}</li>
+            <li><b>Last Name</b>: ${localStorage.getItem("lastName")}</li>
+            <li><b>Phone</b>: ${localStorage.getItem("phone")}</li>
+        </ul>
+        `;
+//task 1
+// sessionStorage
+    document.getElementById("task1").innerHTML =`
+        <ul>
+            <li><b>First Name</b>: ${sessionStorage.getItem("firstName")}</li>
+            <li><b>Last Name</b>: ${sessionStorage.getItem("lastName")}</li>
+            <li><b>Phone</b>: ${sessionStorage.getItem("phone")}</li>
+        </ul>
+        `;
+
+//task 2
+document.getElementById("clearBtn")
+    .addEventListener("click", () => {
+        sessionStorage.clear();// відчищаю sessionStorage
+        window.location.href = "index.html"; //перехожу на вказуну сторінку
+    });
+// task  3
+// localStorage
+const allParamsLS = document.getElementById("task31");
+let htmlLS = "<ul>";
+for(let i = 0; i < localStorage.length; i++) {//перебераю отриманіданні
+    const key = localStorage.key(i); // в змінну витягую назву ключа
+    const value = localStorage.getItem(key);// та його значення
+    htmlLS += ` <li><b>${key}</b>: ${value}</li>`;
+}
+htmlLS += "</ul>";
+allParamsLS.innerHTML = htmlLS;
+
+// sessionStorage
+const allParamsSS = document.getElementById("task32");
+let htmlSS = "<ul>";
+for(let i = 0; i < sessionStorage.length; i++) {
+    const key = sessionStorage.key(i);
+    const value = sessionStorage.getItem(key);
+    htmlSS += ` <li><b>${key}</b>: ${value}</li>`;
+}
+htmlSS += "</ul>";
+allParamsSS.innerHTML = htmlSS;
+</script>
+</body>
+</html>
